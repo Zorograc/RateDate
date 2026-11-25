@@ -15,6 +15,20 @@ RateDate je PHP/MySQL spletna aplikacija za ocenjevanje dneva, zasebne zapiske, 
 
 Mapa `uploads` mora imeti dovoljenje za pisanje, ker aplikacija omogoča nalaganje slik pri dnevnih vnosih.
 
+## Zagon z Dockerjem
+
+Potrebujete Docker z vtičnikom Docker Compose. V korenski mapi projekta zaženite:
+
+```sh
+docker compose up --build -d
+```
+
+Ob prvem zagonu Compose zgradi PHP/Apache sliko, zažene MySQL ter ustvari tabele in testne podatke iz `db.sql`. Aplikacija je na voljo na [http://localhost:8080](http://localhost:8080). Vrata lahko spremenite z nastavitvijo `APP_PORT`, na primer `APP_PORT=9000 docker compose up --build -d`.
+
+Podatkovna baza in naložene slike se hranijo v trajnih Docker zvezkih (`db_data` in `uploads`), zato ostanejo ohranjeni tudi po ustavitvi vsebnikov. Zaustavite jih z `docker compose down`; `docker compose down -v` izbriše tudi oba zvezka in s tem vse shranjene podatke.
+
+Privzeta gesla v `compose.yaml` so samo za lokalni razvoj. Pred javno objavo jih zamenjajte z močnimi skrivnostmi (prek okolijskih spremenljivk `DB_PASS` in `DB_ROOT_PASSWORD`) ter poskrbite za HTTPS in varnostne kopije. `db.sql` se samodejno izvede samo pri praznem podatkovnem zvezku; obstoječa baza se ne ponastavi pri vsakem zagonu.
+
 ## Testni uporabniki
 
 - Navaden uporabnik: `demo` / `Test12345!`
